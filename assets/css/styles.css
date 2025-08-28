@@ -5,7 +5,41 @@
 .hero {
   min-height: 55vh;
   background: linear-gradient( rgba(0,0,0,.45), rgba(0,0,0,.45) ),
-    url('https://images.unsplash.com/photo-1504439468489-c8920d796a29?q=80&w=1400&auto=format&fit=crop') center/cover no-repeat;
+    url('../Pic/StreetFood.jpg') center/cover no-repeat;
 }
 .card img { object-fit: cover; height: 220px; }
 footer { font-size: .95rem; }
+
+.navbar {
+  padding-top: 1rem;      /* default ~0.5rem, increase for taller bar */
+  padding-bottom: 1rem;   /* make it equal for balance */
+}
+
+.navbar-brand {
+  font-size: 1rem;      /* logo/title size */
+}
+
+.navbar-nav .nav-link {
+  font-size: 1.1rem;      /* link text size */
+  padding-left: 1rem;     /* optional: add spacing between menu items */
+  padding-right: 1rem;
+}
+
+body {
+  font-size: 1rem; /* relative, scales with device */
+  line-height: 1.6;
+  padding: 0 1rem; /* some breathing room */
+}
+
+footer {
+  font-size: 1rem;   /* match body */
+}
+
+h1 {
+  font-size: 2rem; /* scales nicely */
+}
+
+p {
+  font-size: 1rem;
+}
+

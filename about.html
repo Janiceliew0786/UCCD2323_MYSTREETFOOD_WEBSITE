@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,11 +9,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
+
 <body>
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-danger sticky-top shadow-sm">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-egg-fried me-2"></i>MY Street Food</a>
+      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-egg-fried me-2"></i>Malaysian Street Food</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample07">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -21,50 +23,81 @@
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link" href="foods.html">Foods</a></li>
+          <li class="nav-item"><a class="nav-link" href="favourite.html">Favourite</a></li>
           <li class="nav-item"><a class="nav-link" href="vendors.html">Vendors</a></li>
           <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
           <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
+
+        <button id="themeToggle" class="btn btn-outline-light btn-sm ms-lg-3" type="button">
+          <i class="bi bi-moon-stars-fill me-1"></i> Dark Mode
+        </button>
       </div>
     </div>
   </nav>
 
   <!-- Cookie/Preference banner -->
-  <div id="prefBanner" class="alert alert-warning alert-dismissible fade show text-center m-0 rounded-0" role="alert" style="display:none;">
+  <div id="prefBanner" class="alert alert-warning alert-dismissible fade show text-center m-0 rounded-0" role="alert"
+    style="display:none;">
     <strong>Taste preference:</strong> Tell us your preferred spice level.
     <select id="spiceSelect" class="form-select d-inline-block w-auto ms-2">
-      <option value="medium">Medium</option>
-      <option value="mild">Mild</option>
-      <option value="spicy">Spicy</option>
+      <option value="mild">Mild🌿</option>
+      <option value="medium">Medium🌶️</option>
+      <option value="spicy">Spicy🌶️🌶️</option>
     </select>
     <button id="savePrefBtn" class="btn btn-sm btn-dark ms-2">Save</button>
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
 
   <main class="container my-5">
-    <h1 class="mb-4">About Malaysian Street Food</h1>
-    <p>Malaysia’s street food reflects its multicultural heritage — Malay, Chinese, Indian, Peranakan, and more. This site celebrates iconic dishes and helps visitors discover where to try them.</p>
+    <header class="hero d-flex align-items-center text-center text-white mb-5">
+      <div class="container">
+        <h1 class="display-4 fw-bold">About Malaysian Street Food</h1>
+        <p class="lead">Learn about our mission and the flavors we celebrate</p>
+      </div>
+    </header>
+
+    <p class="about-intro" style="font-size: 18px;">
+      Malaysian street food is a vibrant mix of flavors, reflecting the country’s rich cultural diversity of Malay,
+      Chinese, and Indian influences. STreet foods can be found in bustling night markets, roadside stalls, and hawker
+      centers, it is known
+      for being affordable, flavorful, and freshly prepared. Signature dishes that recommended by locals include nasi
+      lemak (fragrant coconut rice
+      with sambal and condiments), char kway teow (stir-fried flat noodles), roti canai (flaky Indian flatbread), satay
+      (grilled skewered meat with peanut sauce), and teh tarik (pulled milk tea). Street food is not more than just a
+      meal in Malaysia—it’s a social experience and a proud part of the nation’s identity.
+    </p>
     <div class="row g-4 mt-1">
       <div class="col-md-6">
-        <div class="p-4 bg-light rounded shadow-sm h-100">
-          <h5>Mission</h5>
-          <p>Promote local vendors and help users learn, locate, and enjoy authentic Malaysian flavours.</p>
+        <div class="card p-4 h-100">
+          <h5 style="font-size: 20px;">Mission</h5>
+          <p style="font-size: 15px;">Promote local vendors and help users learn, locate, and enjoy authentic Malaysian
+            flavours.</p>
         </div>
       </div>
       <div class="col-md-6">
-        <div class="p-4 bg-light rounded shadow-sm h-100">
-          <h5>Target Audience</h5>
-          <p>Food lovers, students, and tourists looking for must-try Malaysian dishes and famous hawker spots.</p>
+        <div class="card p-4 h-100">
+          <h5 style="font-size: 20px;">Target Audience</h5>
+          <p style="font-size: 15px;">Food lovers, students, and tourists looking for must-try Malaysian dishes and
+            famous hawker spots.</p>
         </div>
       </div>
     </div>
   </main>
+  <section class="mt-5">
+    <h2>Fun Facts About Street Food</h2>
+    <ul>
+      <li>Street food culture in Malaysia is over 100 years old.</li>
+      <li>Nasi Lemak is considered the national dish.</li>
+      <li>Each region has its own signature street foods.</li>
+    </ul>
+  </section>
 
   <!-- Footer -->
-  <footer class="bg-dark text-light py-4 mt-5">
+  <footer class="bg-dark text-light py-4 mt-5" style="font-size: 20px;">
     <div class="container text-center small">
-      <div class="mb-2">© 2025 MY Street Food — Built for UCCD2323</div>
+      <div class="mb-2">© 2025 Malaysian Street Food — Built for UCCD2323 by Group 59</div>
       <div>Spice preference: <span id="prefDisplay" class="fw-semibold"></span></div>
     </div>
   </footer>
@@ -73,4 +106,5 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>

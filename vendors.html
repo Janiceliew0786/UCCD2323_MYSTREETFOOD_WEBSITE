@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,11 +9,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
+
 <body>
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-danger sticky-top shadow-sm">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-egg-fried me-2"></i>MY Street Food</a>
+      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-egg-fried me-2"></i>Malaysian Street Food</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample07">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -21,26 +23,34 @@
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link" href="foods.html">Foods</a></li>
+          <li class="nav-item"><a class="nav-link" href="favourite.html">Favourite</a></li>
           <li class="nav-item"><a class="nav-link" href="vendors.html">Vendors</a></li>
           <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
           <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
+
+        <button id="themeToggle" class="btn btn-outline-light btn-sm ms-lg-3" type="button">
+          <i class="bi bi-moon-stars-fill me-1"></i> Dark Mode
+        </button>
+
       </div>
     </div>
   </nav>
 
   <!-- Cookie/Preference banner -->
-  <div id="prefBanner" class="alert alert-warning alert-dismissible fade show text-center m-0 rounded-0" role="alert" style="display:none;">
+  <div id="prefBanner" class="alert alert-warning alert-dismissible fade show text-center m-0 rounded-0" role="alert"
+    style="display:none;">
     <strong>Taste preference:</strong> Tell us your preferred spice level.
     <select id="spiceSelect" class="form-select d-inline-block w-auto ms-2">
-      <option value="medium">Medium</option>
-      <option value="mild">Mild</option>
-      <option value="spicy">Spicy</option>
+      <option value="mild">Mild🌿</option>
+      <option value="medium">Medium🌶️</option>
+      <option value="spicy">Spicy🌶️🌶️</option>
     </select>
     <button id="savePrefBtn" class="btn btn-sm btn-dark ms-2">Save</button>
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
+
 
   <main class="container my-5">
     <h1 class="mb-3">Vendors & Hotspots</h1>
@@ -50,7 +60,8 @@
       <div class="col-md-4">
         <div class="card h-100 shadow-sm">
           <div class="ratio ratio-4x3">
-            <iframe src="https://www.google.com/maps?q=Jalan%20Alor%2C%20Kuala%20Lumpur&output=embed" loading="lazy"></iframe>
+            <iframe src="https://www.google.com/maps?q=Jalan%20Alor%2C%20Kuala%20Lumpur&output=embed"
+              loading="lazy"></iframe>
           </div>
           <div class="card-body">
             <h5 class="card-title">Jalan Alor, Kuala Lumpur</h5>
@@ -63,7 +74,8 @@
       <div class="col-md-4">
         <div class="card h-100 shadow-sm">
           <div class="ratio ratio-4x3">
-            <iframe src="https://www.google.com/maps?q=Gurney%20Drive%20Hawker%20Centre%2C%20Penang&output=embed" loading="lazy"></iframe>
+            <iframe src="https://www.google.com/maps?q=Gurney%20Drive%20Hawker%20Centre%2C%20Penang&output=embed"
+              loading="lazy"></iframe>
           </div>
           <div class="card-body">
             <h5 class="card-title">Gurney Drive Hawker Centre, Penang</h5>
@@ -76,7 +88,8 @@
       <div class="col-md-4">
         <div class="card h-100 shadow-sm">
           <div class="ratio ratio-4x3">
-            <iframe src="https://www.google.com/maps?q=Jonker%20Street%20Night%20Market%2C%20Malacca&output=embed" loading="lazy"></iframe>
+            <iframe src="https://www.google.com/maps?q=Jonker%20Street%20Night%20Market%2C%20Malacca&output=embed"
+              loading="lazy"></iframe>
           </div>
           <div class="card-body">
             <h5 class="card-title">Jonker Street Night Market, Malacca</h5>
@@ -89,9 +102,9 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-dark text-light py-4 mt-5">
+  <footer class="bg-dark text-light py-4 mt-5" style="font-size: 20px;">
     <div class="container text-center small">
-      <div class="mb-2">© 2025 MY Street Food — Built for UCCD2323</div>
+      <div class="mb-2">© 2025 Malaysian Street Food — Built for UCCD2323 by Group 59</div>
       <div>Spice preference: <span id="prefDisplay" class="fw-semibold"></span></div>
     </div>
   </footer>
@@ -100,4 +113,5 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>

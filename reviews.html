@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Malaysian Street Food - Reviews</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .rating-stars {
+      color: #ffc107;
+      font-size: 1.1rem;
+    }
+
+    .rating-input {
+      display: none;
+    }
+
+    .rating-label {
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #dee2e6;
+      transition: color 0.2s;
+    }
+
+    .rating-label:hover,
+    .rating-label.active {
+      color: #ffc107;
+    }
+
+    .review-card {
+      border-left: 4px solid #dc3545;
+    }
+
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(45deg, #dc3545, #fd7e14);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #dc3545, #fd7e14);
+      border: none;
+      color: white;
+    }
+
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, #c82333, #e66b00);
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Navbar updated to match about.html -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-danger sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-egg-fried me-2"></i>Malaysian Street Food</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="foods.html">Foods</a></li>
+          <li class="nav-item"><a class="nav-link" href="favourite.html">Favourite</a></li>
+          <li class="nav-item"><a class="nav-link" href="vendors.html">Vendors</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="btn btn-outline-light btn-sm ms-lg-3" type="button">
+          <i class="bi bi-moon-stars-fill me-1"></i> Dark Mode
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="mb-2">Customer Reviews</h1>
+        <p class="text-muted">Share your Malaysian street food experiences</p>
+      </div>
+      <div class="text-end">
+        <button class="btn btn-danger" id="writeReviewBtn"><i class="bi bi-pencil-square me-2"></i>Write a Review</button>
+        <div class="mt-2">
+          <small class="text-muted">
+            <span id="totalReviews">0</span> reviews • Average:
+            <span id="avgRating">0.0</span> <span class="rating-stars" id="avgStars"></span>
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Form -->
+    <div id="reviewForm" class="card mb-4 shadow-sm" style="display:none;">
+      <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="bi bi-star-fill me-2"></i>Leave a Review</h5>
+      </div>
+      <div class="card-body">
+        <form id="reviewSubmissionForm">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Food Item</label>
+              <select class="form-select" id="foodSelect" required>
+                <option value="">Select a food</option>
+                <option value="Nasi Lemak">Nasi Lemak</option>
+                <option value="Char Kway Teow">Char Kway Teow</option>
+                <option value="Laksa">Laksa</option>
+                <option value="Roti Canai">Roti Canai</option>
+                <option value="Satay">Satay</option>
+                <option value="Cendol">Cendol</option>
+                <option value="Rendang">Rendang</option>
+                <option value="Mee Goreng">Mee Goreng</option>
+                <option value="Other">Other</option>
+              </select>
+              <input type="text" id="otherFoodInput" class="form-control mt-2" placeholder="Enter food name" style="display:none;">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Rating</label>
+              <div class="rating-stars-input">
+                <input type="radio" name="rating" value="1" class="rating-input" id="star1">
+                <label for="star1" class="rating-label">★</label>
+                <input type="radio" name="rating" value="2" class="rating-input" id="star2">
+                <label for="star2" class="rating-label">★</label>
+                <input type="radio" name="rating" value="3" class="rating-input" id="star3">
+                <label for="star3" class="rating-label">★</label>
+                <input type="radio" name="rating" value="4" class="rating-input" id="star4">
+                <label for="star4" class="rating-label">★</label>
+                <input type="radio" name="rating" value="5" class="rating-input" id="star5">
+                <label for="star5" class="rating-label">★</label>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Review Title</label>
+            <input type="text" class="form-control" id="reviewTitle" placeholder="Brief title for your review" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Your Review</label>
+            <textarea class="form-control" id="reviewText" rows="4" placeholder="Share your experience..." required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Location (Optional)</label>
+            <input type="text" class="form-control" id="reviewLocation" placeholder="Where did you try this food?">
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-gradient"><i class="bi bi-send me-1"></i>Submit Review</button>
+            <button type="button" class="btn btn-outline-secondary" id="cancelReview">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Reviews List -->
+    <div id="reviewsList" class="row g-4"></div>
+
+    <div id="noReviewsMsg" class="text-center py-5">
+      <i class="bi bi-chat-quote display-1 text-muted mb-3"></i>
+      <h4 class="text-muted">No reviews yet</h4>
+      <p class="text-muted">Be the first to share your Malaysian street food experience!</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4 mt-5 text-center">
+    <div class="container small">
+      <div class="mb-2">© 2025 Malaysian Street Food — Built for UCCD2323 by Group 59</div>
+      <div>Spice preference: <span id="prefDisplay" class="fw-semibold"></span></div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- ✅ Remove custom theme script, use main.js instead -->
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Review system
+    const writeReviewBtn = document.getElementById('writeReviewBtn');
+    const reviewForm = document.getElementById('reviewForm');
+    const cancelReview = document.getElementById('cancelReview');
+    const ratingLabels = document.querySelectorAll('.rating-label');
+    const foodSelect = document.getElementById('foodSelect');
+    const otherFoodInput = document.getElementById('otherFoodInput');
+    const reviewFormElement = document.getElementById('reviewSubmissionForm');
+    const reviewsList = document.getElementById('reviewsList');
+    const noReviewsMsg = document.getElementById('noReviewsMsg');
+    const totalReviewsEl = document.getElementById('totalReviews');
+    const avgRatingEl = document.getElementById('avgRating');
+    const avgStarsEl = document.getElementById('avgStars');
+
+    let reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+
+    function renderReviews() {
+      reviewsList.innerHTML = '';
+      if (reviews.length === 0) {
+        noReviewsMsg.style.display = 'block';
+        totalReviewsEl.textContent = '0';
+        avgRatingEl.textContent = '0.0';
+        avgStarsEl.innerHTML = '';
+        return;
+      }
+      noReviewsMsg.style.display = 'none';
+      reviews.forEach(review => {
+        const reviewCard = document.createElement('div');
+        reviewCard.className = 'col-md-6';
+        reviewCard.innerHTML = `
+          <div class="card review-card shadow-sm p-3">
+            <div class="d-flex align-items-center mb-2">
+              <div class="user-avatar me-2">${review.food.charAt(0).toUpperCase()}</div>
+              <div>
+                <strong>${review.food}</strong><br>
+                <small>${review.location || 'Unknown location'}</small>
+              </div>
+            </div>
+            <div class="mb-1">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+            <h6 class="mb-1">${review.title}</h6>
+            <p class="mb-0">${review.text}</p>
+          </div>
+        `;
+        reviewsList.prepend(reviewCard);
+      });
+
+      totalReviewsEl.textContent = reviews.length;
+      const avg = (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1);
+      avgRatingEl.textContent = avg;
+      const fullStars = Math.round(avg);
+      avgStarsEl.innerHTML = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+    }
+
+    renderReviews();
+
+    writeReviewBtn.addEventListener('click', () => {
+      reviewForm.style.display = 'block';
+      reviewForm.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    cancelReview.addEventListener('click', () => {
+      reviewForm.style.display = 'none';
+    });
+
+    ratingLabels.forEach(label => {
+      label.addEventListener('click', () => {
+        const ratingValue = label.htmlFor.replace('star', '');
+        ratingLabels.forEach(l => l.classList.remove('active'));
+        for (let i = 0; i < ratingValue; i++) {
+          document.querySelector(`#star${i + 1} + label`).classList.add('active');
+        }
+      });
+    });
+
+    foodSelect.addEventListener('change', () => {
+      otherFoodInput.style.display = foodSelect.value === 'Other' ? 'block' : 'none';
+    });
+
+    reviewFormElement.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const food = foodSelect.value === 'Other' ? otherFoodInput.value.trim() : foodSelect.value;
+      const rating = parseInt(document.querySelector('input[name="rating"]:checked')?.value || 0);
+      const title = document.getElementById('reviewTitle').value.trim();
+      const text = document.getElementById('reviewText').value.trim();
+      const location = document.getElementById('reviewLocation').value.trim();
+
+      if (!food || rating === 0) {
+        alert('Please select a food item and rating.');
+        return;
+      }
+
+      const review = { food, rating, title, text, location };
+      reviews.push(review);
+      localStorage.setItem('reviews', JSON.stringify(reviews));
+      renderReviews();
+
+      reviewFormElement.reset();
+      otherFoodInput.style.display = 'none';
+      reviewForm.style.display = 'none';
+    });
+
+    // Highlight current nav link
+    $(document).ready(function () {
+      const currentPage = window.location.pathname.split("/").pop();
+      $(".nav-link").each(function () {
+        if ($(this).attr("href") === currentPage) {
+          $(this).addClass("active");
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
